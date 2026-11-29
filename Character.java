@@ -2,7 +2,8 @@ import java.util.*;
 
 abstract class Character  {
     String name;
-    int health
+    int health;
+    int healthMax;
     int damage;
 
     void dealDamage(int damage, Character target) {
