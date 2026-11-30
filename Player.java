@@ -14,8 +14,8 @@ class Player extends Character implements Serializable {
         Player player = new Player();
         player.fillEnemyList();
 
-        for (Enemy enemy : enemyList) {
-            
+        for (Enemy enemy : player.enemyList) {
+            System.out.println(enemy.getHealth());
         }
     }
 
@@ -84,9 +84,8 @@ class Player extends Character implements Serializable {
             int randomNum;
 
             for (int i = 0; i < 5; i++) {
-                randomNum = (int)(Math.random() * (database.size() + 1));
+                randomNum = (int)(Math.random() * database.size());
                 enemyList.add(database.get(randomNum));
-                database.remove(randomNum);
             }
         } catch (Exception e){
             System.out.println(e.getMessage());

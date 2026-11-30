@@ -8,11 +8,25 @@ class Enemy extends Character implements Serializable {
         enemy.createDatabase();
     }
 
+    public Enemy() {
+        name = "enemy";
+        health = 5;
+        healthMax = 5;
+        damage = 1;
+    }
+
+    public Enemy(String name, int health, int healthMax, int damage) {
+        this.name = name;
+        this.health = health;
+        this.healthMax = healthMax;
+        this.damage = damage;
+    }
+
     public void createDatabase() {
         ArrayList<Enemy> enemies = new ArrayList<Enemy>();
 
         for (int i = 0; i < 10; i++) {
-            enemies.add(new Enemy());
+            enemies.add(new Enemy("goblin", 3, 3, 1));
         }
 
         saveDatabase(enemies);
