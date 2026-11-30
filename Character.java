@@ -1,6 +1,7 @@
 import java.util.*;
+import java.io.Serializable;
 
-abstract class Character  {
+abstract class Character implements Serializable {
     String name;
     int health;
     int healthMax;

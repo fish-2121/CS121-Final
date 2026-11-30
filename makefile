@@ -1,7 +1,7 @@
 run: Game.class
 	java Game
 
-Game.class: Player.class
+Game.class: Player.class Enemy.class
 	javac -g Game.java
 
 Player.class: Player.java Enemy.class Character.class
@@ -15,9 +15,6 @@ Character.class: Character.java
 
 runPlayer: Player.class Character.class
 	java Player
-
-runEnemy: Enemy.class Character.class
-	java Enemy
 
 clean:
 	rm *.class
