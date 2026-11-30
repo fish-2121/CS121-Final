@@ -1,9 +1,10 @@
 import java.util.*;
+import java.io.Serializable;
 
 class Player extends Character implements Serializable {
-    int gold
-    boolean canHeal
-    boolean isBlocking
+    int gold;
+    boolean canHeal;
+    boolean isBlocking;
 
     public Player() {
         name = "name";
@@ -18,8 +19,8 @@ class Player extends Character implements Serializable {
     public Player(String name, int health, int healthMax, int damage, int gold, boolean canHeal) {
         this.name = name;
         this.health = health;
-        this.healthMax = healthMaxl
-        this.damage = damge;
+        this.healthMax = healthMax;
+        this.damage = damage;
         this.gold = gold;
         this.canHeal = canHeal;
         isBlocking = false;
@@ -54,5 +55,9 @@ class Player extends Character implements Serializable {
         if (health > healthMax) {
             health = healthMax;
         }
+    }
+
+    public String status() {
+        return "name: " + name + "\nhealth: " + health + "/" + healthMax + "\ndamage: " + damage + "\ngold: " + gold + "\ncanHeal: " + canHeal;
     }
 }
