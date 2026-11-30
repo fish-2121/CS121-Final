@@ -6,6 +6,10 @@ class Player extends Character implements Serializable {
     boolean canHeal;
     boolean isBlocking;
 
+    ArrayList<Enemy> enemyList;
+    ArrayList<Enemy> enemyDatabase;
+    Enemy enemy;
+
     public Player() {
         name = "name";
         health = 10;
