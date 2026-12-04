@@ -65,3 +65,8 @@ class Enemy {
 
 
 ```
+
+
+# To Do:
+- Combat system - 
+- Shop - 
