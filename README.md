@@ -68,5 +68,7 @@ class Enemy {
 
 
 # To Do:
-- Combat system - 
-- Shop - 
+- Combat system -
+- Shop -
+- Polish game -
+- Polish readme -
