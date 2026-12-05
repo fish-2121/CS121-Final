@@ -4,7 +4,7 @@ run: Game.class
 Game.class: Player.class Enemy.class
 	javac -g Game.java
 
-Player.class: Player.java Enemy.class Character.class
+Player.class: Player.java Character.class
 	javac -g Player.java
 
 Enemy.class: Enemy.java Character.class

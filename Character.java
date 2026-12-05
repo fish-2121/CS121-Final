@@ -7,35 +7,48 @@ abstract class Character implements Serializable {
     int healthMax;
     int damage;
 
-    void dealDamage(int damage, Character target) {
+    public void dealDamage(Character target) {
         target.takeDamage(damage);
+        System.out.println(name + " deals " + damage + " damage to " + target.getName());
     }
 
-    void takeDamage(int amount) {
+    public void takeDamage(int amount) {
         health -= amount;
     }
 
-    String getName() {
+    public String getName() {
         return name;
     }
 
-    void setName(String name) {
+    public void setName(String name) {
         this.name = name;
     }
 
-    int getHealth() {
+    public int getHealth() {
         return health;
     }
 
-    void setHealth(int health) {
+    public void setHealth(int health) {
         this.health = health;
     }
 
-    int getDamage() {
+    public int getHealthMax() {
+        return healthMax;
+    }
+
+    public void setHealthMax(int health) {
+        healthMax = health;
+    }
+
+    public int getDamage() {
         return damage;
     }
 
-    void setDamage(int damage) {
+    public void setDamage(int damage) {
         this.damage = damage;
+    }
+
+    public String printStats() {
+        return "name: " + name + "\nhealth: " + health + "/" + healthMax + "\ndamage: " + damage;
     }
 }

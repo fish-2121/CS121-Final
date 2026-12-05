@@ -7,16 +7,11 @@ class Player extends Character implements Serializable {
     boolean canHeal;
     boolean isBlocking;
 
-    ArrayList<Enemy> enemyList = new ArrayList<Enemy>();
-    Enemy enemy;
+    // ArrayList<Enemy> enemyList = new ArrayList<Enemy>();
+    // Enemy enemy;
 
     public static void main(String[] args) {
-        Player player = new Player();
-        player.fillEnemyList();
-
-        for (Enemy enemy : player.enemyList) {
-            System.out.println(enemy.getHealth());
-        }
+        
     }
 
     public Player() {
@@ -70,25 +65,31 @@ class Player extends Character implements Serializable {
         }
     }
 
-    public String status() {
+    public void takeDamage(int amount) {
+        if (!isBlocking) {
+            health -= amount;
+        }
+    }
+
+    public String printStats() {
         return "name: " + name + "\nhealth: " + health + "/" + healthMax + "\ndamage: " + damage + "\ngold: " + gold + "\ncanHeal: " + canHeal;
     }
 
-    public void fillEnemyList() {
-        ArrayList<Enemy> database = new ArrayList<Enemy>();
+    // public void fillEnemyList() {
+    //     ArrayList<Enemy> database = new ArrayList<Enemy>();
         
-        try {
-            FileInputStream fIn = new FileInputStream("enemyDatabase.dat");
-            ObjectInputStream obIn = new ObjectInputStream(fIn);
-            database = (ArrayList<Enemy>)obIn.readObject();
-            int randomNum;
+    //     try {
+    //         FileInputStream fIn = new FileInputStream("enemyDatabase.dat");
+    //         ObjectInputStream obIn = new ObjectInputStream(fIn);
+    //         database = (ArrayList<Enemy>)obIn.readObject();
+    //         int randomNum;
 
-            for (int i = 0; i < 5; i++) {
-                randomNum = (int)(Math.random() * database.size());
-                enemyList.add(database.get(randomNum));
-            }
-        } catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-    }
+    //         for (int i = 0; i < 5; i++) {
+    //             randomNum = (int)(Math.random() * database.size());
+    //             enemyList.add(database.get(randomNum));
+    //         }
+    //     } catch (Exception e){
+    //         System.out.println(e.getMessage());
+    //     }
+    // }
 }
