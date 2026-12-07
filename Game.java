@@ -154,6 +154,7 @@ class Game {
         savePlayer();
         keepGoing = false;
       } else if (input.equals("1")) {
+        System.out.println("you are under attack!");
         if (!startFight()) {
           System.out.println("YOU DIED");
           System.out.println("WELCOME TO MONSTER SLAYER");
