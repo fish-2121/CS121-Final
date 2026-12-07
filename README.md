@@ -65,11 +65,3 @@ class Enemy {
 
 
 ```
-
-
-# To Do:
-- Combat system -
-- Shop -
-- Character saving -
-- Polish game -
-- Polish readme -
