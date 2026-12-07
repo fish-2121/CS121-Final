@@ -10,13 +10,12 @@ class Game {
   public static void main(String[] args) {
     Game game = new Game();
 
-    game.createDatabase();
-    for (Enemy enemy : game.enemyList) {
-      System.out.println(enemy.getName());
-    }
+    // game.createDatabase();
+    // for (Enemy enemy : game.enemyList) {
+    //   System.out.println(enemy.getName());
+    // }
 
     game.loadDatabase();
-    game.createTempPlayer();
     game.start();
   }
 
@@ -25,7 +24,18 @@ class Game {
   }
 
   public void createPlayer() {
-    
+    String nameInput;
+    System.out.println("enter name for your character:");
+    boolean keepGoing = true;
+    while (keepGoing) {
+      nameInput = scanner.nextLine();
+      if (nameInput.length() < 1) {
+        System.out.println("invalid input");
+      } else {
+        player = new Player(nameInput, 10, 10, 1, 0, false);
+        keepGoing = false;
+      }
+    }
   }
 
   public void createTempPlayer() {
@@ -33,11 +43,23 @@ class Game {
   }
 
   public void loadPlayer() {
-    
+    try {
+        FileInputStream fIn = new FileInputStream("playerSave.dat");
+        ObjectInputStream obIn = new ObjectInputStream(fIn);
+        player = (Player)obIn.readObject();
+    } catch (Exception e){
+        System.out.println(e.getMessage());
+    }
   }
   
   public void savePlayer() {
-    
+    try {
+        FileOutputStream fo = new FileOutputStream("playerSave.dat");
+        ObjectOutputStream obOut = new ObjectOutputStream(fo);
+        obOut.writeObject(player);
+    } catch (Exception e) {
+        System.out.println(e.getMessage());
+    }
   }
   
   public void start() {
@@ -54,6 +76,18 @@ class Game {
       if (input.equals("0")) {
         keepGoing = false;
       } else if (input.equals("1")) {
+        try {
+          File file = new File("playerSave.dat");
+          if (file.createNewFile()) {
+            System.out.println("creating new player");
+            createPlayer();
+          } else {
+            loadPlayer();
+          }
+        } catch (Exception e) {
+          System.out.println(e);
+        }
+
         playerMenu();
       } else {
         System.out.println("Invalid input");
@@ -117,6 +151,7 @@ class Game {
       String input = scanner.nextLine();
 
       if (input.equals("0")) {
+        savePlayer();
         keepGoing = false;
       } else if (input.equals("1")) {
         if (!startFight()) {
@@ -129,7 +164,7 @@ class Game {
       } else if (input.equals("3")) {
         if (player.canHeal == true) {
           player.heal();
-          System.out.prinln("you heal your wounds");
+          System.out.println("you heal your wounds");
         } else {
           System.out.println("no healing");
         }
@@ -173,19 +208,19 @@ class Game {
   }
 
   public String printMainMenu() {
-    return "0) quit\n1) start game";
+    return "\n0) quit\n1) start game";
   }
 
   public String printPlayerMenu() {
-    return "0) save and quit\n1) continue\n2) status\n3) heal\n4) shop";
+    return "\n0) save and quit\n1) continue\n2) status\n3) heal\n4) shop";
   }
   
   public String printFightingMenu() {
-    return "0) run away\n1) attack\n2) block\n3) inspect self\n4) inspect monster";
+    return "\n0) run away\n1) attack\n2) block\n3) inspect self\n4) inspect monster";
   }
 
   public String printShopMenu() {
-    return "0) leave\n1) healing supplies - 5 gold\nyour gold: " + player.getGold();
+    return "\n0) leave\n1) healing supplies - 5 gold\nyour gold: " + player.getGold();
   }
 
   public void createDatabase() {

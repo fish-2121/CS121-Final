@@ -24,3 +24,6 @@ cleanData:
 
 cleanDatabase:
 	rm enemyDatabase.dat
+
+cleanPlayer:
+	rm playerSave.dat
