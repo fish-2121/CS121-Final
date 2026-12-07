@@ -65,7 +65,7 @@ class Game {
   public void start() {
     loadDatabase();
 
-    System.out.println("WELCOME TO MONSTER SLAYER");
+    System.out.println("\nWELCOME TO MONSTER SLAYER");
     
     boolean keepGoing = true;
     while (keepGoing) {
